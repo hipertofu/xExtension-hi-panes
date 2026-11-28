@@ -1,0 +1,35 @@
+<?php
+declare(strict_types=1);
+/** @var HiPanesExtension $this */
+?>
+<form action="<?= _url('extension', 'configure', 'e', urlencode($this->getName())) ?>" method="post">
+	<input type="hidden" name="_csrf" value="<?= FreshRSS_Auth::csrfToken() ?>" />
+
+	<p class="help">
+		En vue « Normale », la liste des articles est à gauche et l'article ouvert s'affiche à droite.
+		Fais glisser la séparation entre les deux colonnes pour changer leur largeur : elle est retenue par le navigateur.
+		Les vues « Lecture » et « Globale » ne changent pas.
+	</p>
+
+	<div class="form-group">
+		<label class="group-name" for="hi_panes_min">Largeur minimale de la fenêtre (px)</label>
+		<div class="group-controls">
+			<input type="number" name="min_width" id="hi_panes_min" min="600" max="2400" step="50" value="<?= $this->minWidth() ?>" />
+			<p class="help">En dessous (téléphone, fenêtre étroite), l'affichage habituel sur une colonne revient automatiquement.</p>
+		</div>
+	</div>
+
+	<div class="form-group">
+		<label class="group-name" for="hi_panes_list">Largeur de la liste (%)</label>
+		<div class="group-controls">
+			<input type="number" name="list_width" id="hi_panes_list" min="20" max="70" value="<?= $this->listWidth() ?>" />
+			<p class="help">Largeur de départ de la colonne des articles, en pourcentage de l'espace à droite de la barre latérale.</p>
+		</div>
+	</div>
+
+	<div class="form-group form-actions">
+		<div class="group-controls">
+			<button type="submit" class="btn btn-important">Enregistrer</button>
+		</div>
+	</div>
+</form>

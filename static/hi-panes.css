@@ -1,0 +1,99 @@
+/* hi-panes : tout est limité à body.hi-panes, posé par le script en vue normale sur grand écran. */
+
+body.hi-panes main#stream.normal {
+	flex: 0 0 auto;
+	width: var(--hp-list, 38%);
+	max-width: none;
+	margin-left: 0;
+	margin-right: 0;
+	box-sizing: border-box;
+}
+
+/* Seul l'article ouvert garde son contenu, affiché dans le panneau de droite. */
+body.hi-panes #stream .flux:not(.active) > .flux_content {
+	display: none !important;
+}
+
+body.hi-panes #stream .flux.active > .flux_content {
+	display: block !important;
+	position: fixed;
+	top: var(--hp-top, 0);
+	left: var(--hp-left, 40%);
+	right: 0;
+	bottom: 0;
+	z-index: 5;
+	margin: 0;
+	padding: 0 1.5rem 2rem;
+	width: auto;
+	max-width: none;
+	box-sizing: border-box;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	background: var(--frss-background-color, Canvas);
+	color: var(--frss-font-color-dark, CanvasText);
+	border-left: 1px solid var(--frss-border-color, rgba(127, 127, 127, .3));
+}
+
+body.hi-panes #stream .flux.active > .flux_content .content {
+	max-width: 46rem;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+/* Article ouvert dans la liste */
+body.hi-panes #stream .flux.active > .flux_header {
+	box-shadow: inset 3px 0 0 var(--accent, #6a5acd);
+}
+
+/* Les menus (partage, étiquettes) en bas de l'article s'ouvrent vers le haut. */
+body.hi-panes #stream .flux.active > .flux_content .bottom .dropdown-menu {
+	bottom: 100%;
+	top: auto;
+}
+
+/* Séparation déplaçable */
+#hi-panes-split,
+#hi-panes-empty {
+	display: none;
+}
+
+body.hi-panes #hi-panes-split {
+	display: block;
+	position: fixed;
+	top: var(--hp-top, 0);
+	bottom: 0;
+	left: calc(var(--hp-left, 40%) - 4px);
+	width: 8px;
+	z-index: 6;
+	cursor: col-resize;
+	touch-action: none;
+}
+
+body.hi-panes #hi-panes-split:hover,
+body.hi-panes #hi-panes-split:focus-visible,
+body.hi-panes.hi-panes-dragging #hi-panes-split {
+	background: color-mix(in srgb, var(--accent, #6a5acd) 40%, transparent);
+	outline: none;
+}
+
+body.hi-panes.hi-panes-dragging {
+	cursor: col-resize;
+	user-select: none;
+}
+
+/* Message quand aucun article n'est ouvert */
+body.hi-panes.hi-panes-empty #hi-panes-empty {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	position: fixed;
+	top: var(--hp-top, 0);
+	left: var(--hp-left, 40%);
+	right: 0;
+	bottom: 0;
+	padding: 2rem;
+	text-align: center;
+	opacity: .55;
+	border-left: 1px solid var(--frss-border-color, rgba(127, 127, 127, .3));
+	pointer-events: none;
+}

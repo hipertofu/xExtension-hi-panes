@@ -1,0 +1,8 @@
+{
+	"name": "hi-panes",
+	"author": "hipertofu",
+	"description": "Three-pane reading view: article list on the left, opened article on the right, resizable. Every button keeps working. A modern replacement for ThreePanesView. — Vue en trois panneaux : liste des articles à gauche, article ouvert à droite, largeur réglable. Tous les boutons restent actifs. Remplace ThreePanesView.",
+	"version": "1.0.0",
+	"entrypoint": "HiPanes",
+	"type": "user"
+}
