@@ -14,6 +14,7 @@ Three-pane reading view for the “Normal” view: the article list on the left,
 - Drag the divider (or use the arrow keys) to resize; double-click resets it; the width is remembered by the browser
 - Falls back to the usual one-column view below a configurable window width
 - Works with any theme; no API key needed
+- Interface in English, French, German, Spanish and Ukrainian (follows the FreshRSS language)
 
 ### Installation
 
@@ -35,6 +36,7 @@ Vue de lecture en trois panneaux pour la vue « Normale » : la liste des articl
 - Fais glisser la séparation (ou utilise les flèches) pour régler la largeur ; double-clic pour revenir à la valeur par défaut ; la largeur est retenue par le navigateur
 - Revient à l’affichage habituel sur une colonne sous une largeur de fenêtre réglable
 - Fonctionne avec tous les thèmes ; aucune clé API nécessaire
+- Interface en anglais, français, allemand, espagnol et ukrainien (suit la langue de FreshRSS)
 
 ### Installation
 

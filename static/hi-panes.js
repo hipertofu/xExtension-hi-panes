@@ -1,6 +1,6 @@
-/* hi-panes : liste des articles à gauche, article ouvert à droite.
- * L'article n'est jamais copié : il reste à sa place dans la page et le CSS l'affiche
- * dans le panneau de droite, donc tous les boutons et raccourcis continuent de marcher. */
+/* hi-panes: article list on the left, opened article on the right.
+ * The article is never copied: it stays where it is in the page and CSS shows it
+ * in the right pane, so every button and shortcut keeps working. */
 (function () {
 	'use strict';
 
@@ -136,9 +136,9 @@
 		split.id = 'hi-panes-split';
 		split.setAttribute('role', 'separator');
 		split.setAttribute('aria-orientation', 'vertical');
-		split.setAttribute('aria-label', 'Largeur de la liste des articles');
+		split.setAttribute('aria-label', cfg.i18n?.split_label || '');
 		split.tabIndex = 0;
-		split.title = 'Faire glisser pour changer la largeur (double-clic : largeur par défaut)';
+		split.title = cfg.i18n?.split_title || '';
 		split.addEventListener('pointerdown', startDrag);
 		split.addEventListener('keydown', keyResize);
 		split.addEventListener('dblclick', () => {
@@ -149,7 +149,7 @@
 
 		empty = document.createElement('div');
 		empty.id = 'hi-panes-empty';
-		empty.textContent = 'Sélectionne un article dans la liste pour le lire ici.';
+		empty.textContent = cfg.i18n?.empty || '';
 		document.body.append(split, empty);
 
 		media = window.matchMedia(`(min-width: ${Number(cfg.minWidth) || 1000}px)`);

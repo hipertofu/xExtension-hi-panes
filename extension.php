@@ -10,6 +10,7 @@ final class HiPanesExtension extends Minz_Extension {
 	#[\Override]
 	public function init(): void {
 		parent::init();
+		$this->registerTranslates();
 		$this->registerHook(Minz_HookType::JsVars, [$this, 'jsVars']);
 		Minz_View::appendStyle($this->getFileUrl('hi-panes.css'));
 		Minz_View::appendScript($this->getFileUrl('hi-panes.js'), cond: false, defer: true, async: false);
@@ -33,6 +34,11 @@ final class HiPanesExtension extends Minz_Extension {
 		$vars['hi_panes'] = [
 			'minWidth' => $this->minWidth(),
 			'listWidth' => $this->listWidth(),
+			'i18n' => [
+				'split_label' => _t('ext.hi_panes.js.split_label'),
+				'split_title' => _t('ext.hi_panes.js.split_title'),
+				'empty' => _t('ext.hi_panes.js.empty'),
+			],
 		];
 		return $vars;
 	}
@@ -49,6 +55,6 @@ final class HiPanesExtension extends Minz_Extension {
 		}
 		$this->setUserConfigurationValue('min_width', max(600, min(2400, Minz_Request::paramInt('min_width') ?: 1000)));
 		$this->setUserConfigurationValue('list_width', max(20, min(70, Minz_Request::paramInt('list_width') ?: 38)));
-		Minz_Request::setGoodNotification('Configuration hi-panes enregistrée. La largeur que tu as réglée à la souris est remise à cette valeur.');
+		Minz_Request::setGoodNotification(_t('ext.hi_panes.notif.saved'));
 	}
 }
