@@ -67,6 +67,7 @@
 		style.setProperty('--hp-list', listWidth + 'px');
 		style.setProperty('--hp-left', Math.round(left + listWidth) + 'px');
 		style.setProperty('--hp-top', paneTop() + 'px');
+		split.setAttribute('aria-valuenow', String(Math.round(pct)));
 		document.body.classList.toggle('hi-panes-empty', !stream.querySelector('.flux.active'));
 	}
 
@@ -136,6 +137,8 @@
 		split.id = 'hi-panes-split';
 		split.setAttribute('role', 'separator');
 		split.setAttribute('aria-orientation', 'vertical');
+		split.setAttribute('aria-valuemin', String(MIN_PCT));
+		split.setAttribute('aria-valuemax', String(MAX_PCT));
 		split.setAttribute('aria-label', cfg.i18n?.split_label || '');
 		split.tabIndex = 0;
 		split.title = cfg.i18n?.split_title || '';
